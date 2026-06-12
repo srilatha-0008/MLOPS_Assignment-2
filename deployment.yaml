@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: olivetti-deployment
+  labels:
+    app: olivetti-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: olivetti-app
+  template:
+    metadata:
+      labels:
+        app: olivetti-app
+    spec:
+      containers:
+      - name: olivetti-container
+        # Ensure this matches the EXACT name you pushed to Docker Hub
+        image: srilatha0008/olivetti-app:latest
+        # Always ensures it tries to pull from the cloud first
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5000
